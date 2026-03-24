@@ -8,6 +8,10 @@ app = Flask(__name__)
 # Use environment variable for OpenAI API key
 import os
 openai.api_key = os.getenv("OPENAI_API_KEY")
+@app.route("/calendar")
+def calendar():
+    return render_template("calendar.html")
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     answer = ""
